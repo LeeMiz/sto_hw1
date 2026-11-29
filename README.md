@@ -4,6 +4,8 @@ This Python project prepares inputs and solves Model 1 of an academic assignment
 
 The repository includes the pipeline, tests and aggregate analysis results. Provider snapshots, cached market prices, processed market-data files and the original Word documents are local inputs and artifacts. Obtain data through access permitted by the providers. [Yahoo Finance data providers](https://help.yahoo.com/kb/SLN2310.html) · [ChartExchange policies](https://chartexchange.com/policies/) · [Slickcharts terms](https://www.slickcharts.com/terms)
 
+For a handover, start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current baseline and pending decisions, and [DATA_SETUP.md](DATA_SETUP.md) for the exact local inputs and reproduction checks.
+
 ## Run
 
 Use Python 3.12. On Windows, from the project directory:
