@@ -13,9 +13,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def write_model_report(path, selected, summary, candidates, allocation_difference):
-    risk_ratio = summary["assignment_risk_ratio"]
     sharpe = summary["sharpe_zero_risk_free_rate"]
-    risk_display = f"{risk_ratio:.6f}" if risk_ratio is not None else "undefined"
     sharpe_display = f"{sharpe:.6f}" if sharpe is not None else "undefined (zero or near-zero volatility)"
     allocation_table = "\n".join(
         f"| {ticker} | {row.shares:,.6f} | ${row.investment_amount:,.2f} | "
@@ -82,20 +80,17 @@ An objective match suffices in the event of tied optimal allocations.
 
 The expected portfolio return is `mu_p = sum(w_i * mu_i)`. Variance is
 `w.T @ covariance @ w` using ticker-aligned annual covariances. Standard deviation
-is the square root of variance. The official assignment states `sigma_p / mu_p <= 1`.
-The draft Word formulation instead states `mu_p / sigma_p <= 1`. Both ratios
-are evaluated here for interpretation.
+is the square root of variance. The project uses Sharpe `S_p = mu_p / sigma_p`
+with a zero risk-free rate and a threshold of 1.
 
-- Official ratio `sigma_p / mu_p` — {risk_display}.
-- Official bound — **{summary['assignment_risk_constraint']}**.
-- Conventional Sharpe ratio at a zero risk-free rate — {sharpe_display}.
+- Feasible under the enforced Model 1 constraints — **yes**.
+- Conventional Sharpe ratio — {sharpe_display}.
+- Post-solve compliance with the omitted Sharpe bound — **{summary['post_solve_sharpe_compliance']}**.
 
-For a nonpositive or near-zero expected return, the official ratio is marked
-inapplicable for the risk-limit check. A negative denominator would otherwise
-make the positive risk threshold vacuous. The conventional Sharpe ratio can be
-negative with negative expected return. Zero or near-zero volatility makes it
-undefined. Near-zero means within 1e-9 in decimal units. This convention affects
-post-solve reporting only.
+The post-solve compliance flag is informational and has no effect on baseline
+feasibility or optimality. A negative expected return gives a negative Sharpe
+ratio when volatility is positive. Volatility at or below 1e-9 in decimal units
+is reported as undefined. The threshold is checked against the unrounded ratio.
 """, encoding="utf-8")
 
 
@@ -140,8 +135,12 @@ def main():
     ]]
     _, independent = max(candidates.values(), key=lambda candidate: candidate[0])
     difference = float((portfolio["investment_amount"] - independent).abs().max())
-    portfolio.to_csv(output / "portfolio_all_stocks.csv")
-    selected.to_csv(output / "selected_portfolio.csv")
+    for filename, frame in (("portfolio_all_stocks.csv", portfolio), ("selected_portfolio.csv", selected)):
+        path = output / filename
+        content = frame.to_csv().encode("utf-8")
+        if not path.exists() or path.read_bytes() != content:
+            path.write_bytes(content)
+    summary["model1_feasible"] = True
     pd.DataFrame([summary]).to_csv(output / "portfolio_summary.csv", index=False)
     write_model_report(output / "baseline_model_report.md", selected, summary, candidates, difference)
     print(f"Verified optimal Model 1 profit of ${summary['expected_annual_profit']:,.2f}.")

@@ -62,17 +62,14 @@ An objective match suffices in the event of tied optimal allocations.
 
 The expected portfolio return is `mu_p = sum(w_i * mu_i)`. Variance is
 `w.T @ covariance @ w` using ticker-aligned annual covariances. Standard deviation
-is the square root of variance. The official assignment states `sigma_p / mu_p <= 1`.
-The draft Word formulation instead states `mu_p / sigma_p <= 1`. Both ratios
-are evaluated here for interpretation.
+is the square root of variance. The project uses Sharpe `S_p = mu_p / sigma_p`
+with a zero risk-free rate and a threshold of 1.
 
-- Official ratio `sigma_p / mu_p` — 0.949146.
-- Official bound — **satisfied**.
-- Conventional Sharpe ratio at a zero risk-free rate — 1.053579.
+- Feasible under the enforced Model 1 constraints — **yes**.
+- Conventional Sharpe ratio — 1.053579.
+- Post-solve compliance with the omitted Sharpe bound — **violated**.
 
-For a nonpositive or near-zero expected return, the official ratio is marked
-inapplicable for the risk-limit check. A negative denominator would otherwise
-make the positive risk threshold vacuous. The conventional Sharpe ratio can be
-negative with negative expected return. Zero or near-zero volatility makes it
-undefined. Near-zero means within 1e-9 in decimal units. This convention affects
-post-solve reporting only.
+The post-solve compliance flag is informational and has no effect on baseline
+feasibility or optimality. A negative expected return gives a negative Sharpe
+ratio when volatility is positive. Volatility at or below 1e-9 in decimal units
+is reported as undefined. The threshold is checked against the unrounded ratio.

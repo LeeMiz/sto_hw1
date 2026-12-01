@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.baseline_model import evaluate, independent_allocations, load_inputs
+from src.baseline_model import check_solution, evaluate, independent_allocations, load_inputs, solve
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,16 +32,35 @@ def test_covariance_aligns_both_axes(tmp_path):
         load_inputs(tmp_path)
 
 
-@pytest.mark.parametrize(("returns", "variance", "expected_sharpe"), [
-    (-0.2, 0.04, -1.0), (0.0, 0.04, 0.0), (0.0, 0.0, None),
+@pytest.mark.parametrize(("returns", "variance", "expected_sharpe", "compliance"), [
+    (-0.2, 0.04, -1.0, "satisfied"), (0.0, 0.04, 0.0, "satisfied"),
+    (0.2, 0.04, 1.0, "satisfied"), (0.3, 0.04, 1.5, "violated"),
+    (0.0, 0.0, None, "undefined_zero_or_near_zero_volatility"),
+    (0.2, 0.0, None, "undefined_zero_or_near_zero_volatility"),
 ])
-def test_risk_ratio_handles_nonpositive_returns_and_zero_volatility(returns, variance, expected_sharpe):
+def test_sharpe_reporting(returns, variance, expected_sharpe, compliance):
     stocks = pd.DataFrame({"company_name": ["Test"], "purchase_price": [100.0],
                            "expected_annual_return": [returns], "annual_standard_deviation": [np.sqrt(variance)]})
     _, summary = evaluate(stocks, pd.DataFrame([[variance]]), np.array([5000.0, 1.0, 500_000.0]))
-    assert summary["assignment_risk_ratio"] is None
-    assert summary["assignment_risk_constraint"].startswith("not_applicable")
+    assert summary["post_solve_sharpe_compliance"] == compliance
     if expected_sharpe is None:
         assert summary["sharpe_zero_risk_free_rate"] is None
     else:
         assert summary["sharpe_zero_risk_free_rate"] == pytest.approx(expected_sharpe)
+
+
+def test_baseline_stays_optimal_when_reported_sharpe_exceeds_one():
+    stocks, covariance = load_inputs(ROOT / "data/processed")
+    result = solve(stocks)
+    assert result.success and result.status == 0
+    portfolio, summary = evaluate(stocks, covariance, result.x)
+    selected = portfolio.loc[portfolio["selection"] > 0.5, "investment_amount"]
+    assert selected.to_dict() == pytest.approx({
+        "AAPL": 120_000, "CRM": 120_000, "AMZN": 160_000, "NVDA": 500_000,
+    })
+    assert summary["cash"] == pytest.approx(100_000)
+    assert summary["expected_annual_profit"] == pytest.approx(344_329.32027500053)
+    assert summary["sharpe_zero_risk_free_rate"] == pytest.approx(1.0535787001649404)
+    assert summary["post_solve_sharpe_compliance"] == "violated"
+    assert check_solution(portfolio, summary, covariance, result, independent_allocations(
+        stocks["expected_annual_return"]))["passed"].all()

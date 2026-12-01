@@ -1,0 +1,2 @@
+expected_annual_gross_profit,annual_interest_cost,expected_net_profit,expected_annual_return,annual_variance,annual_std,sharpe_ratio,loan_amount,cash,stock_count,long_count,short_count,gross_stock_exposure,net_stock_exposure,status,bound,relative_gap,absolute_gap,runtime_seconds,volatility_ceiling
+696778.2358611759,24998.219376953126,671780.0164842228,0.6717800164842228,0.37296561202201023,0.6107091058941321,1.1000000000011094,499964.3875390625,152370.81753906235,8,5,3,4650716.33,1347593.57,optimal,671780.0164842228,0.0,0.0,2.109718000050634,0.612861585898815

@@ -1,0 +1,9 @@
+{
+  "limits/time": 1e+20,
+  "limits/softtime": -1.0,
+  "limits/nodes": -1,
+  "limits/totalnodes": -1,
+  "limits/stallnodes": -1,
+  "limits/gap": 1e-06,
+  "numerics/feastol": 1e-09
+}

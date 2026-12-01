@@ -95,7 +95,6 @@ def evaluate(stocks, covariance, solution):
     if variance < -1e-10:
         raise ValueError(f"Invalid portfolio variance {variance}")
     volatility = sqrt(max(0.0, variance))
-    risk_ratio = volatility / expected_return if expected_return > NUMERIC_TOL else None
     sharpe = expected_return / volatility if volatility > NUMERIC_TOL else None
     summary = {
         "selected_stock_count": int(np.count_nonzero(selected > 0.5)),
@@ -104,10 +103,10 @@ def evaluate(stocks, covariance, solution):
         "expected_annual_profit": float(portfolio["expected_annual_profit"].sum()),
         "expected_annual_return": expected_return,
         "annual_variance": variance, "annual_standard_deviation": volatility,
-        "assignment_risk_ratio": risk_ratio, "sharpe_zero_risk_free_rate": sharpe,
-        "assignment_risk_constraint": (
-            "not_applicable_nonpositive_or_near_zero_return" if risk_ratio is None
-            else "satisfied" if risk_ratio <= 1 else "violated"
+        "sharpe_zero_risk_free_rate": sharpe,
+        "post_solve_sharpe_compliance": (
+            "undefined_zero_or_near_zero_volatility" if sharpe is None
+            else "satisfied" if sharpe <= 1 else "violated"
         ),
     }
     return portfolio, summary
@@ -152,14 +151,18 @@ def check_solution(portfolio, summary, covariance, result, candidates):
         ("volatility_recalculation", abs(volatility - summary["annual_standard_deviation"]),
          f"<= {NUMERIC_TOL}", abs(volatility - summary["annual_standard_deviation"]) <= NUMERIC_TOL),
     ]
-    for name, numerator, denominator in (
-        ("assignment_risk_ratio", volatility, expected_return),
-        ("sharpe_zero_risk_free_rate", expected_return, volatility),
-    ):
-        observed = summary[name]
-        target = numerator / denominator if denominator > NUMERIC_TOL else None
-        valid = observed is None if target is None else observed is not None and abs(observed - target) <= NUMERIC_TOL
-        feasibility.append((f"{name}_recalculation", observed, "matches independent calculation", valid))
+    observed = summary["sharpe_zero_risk_free_rate"]
+    target = expected_return / volatility if volatility > NUMERIC_TOL else None
+    valid = (observed is None if target is None
+             else observed is not None and abs(observed - target) <= NUMERIC_TOL)
+    feasibility.append(("sharpe_zero_risk_free_rate_recalculation", observed,
+                        "matches independent calculation", valid))
+    expected_status = "undefined_zero_or_near_zero_volatility"
+    if target is not None:
+        expected_status = "satisfied" if target <= 1 else "violated"
+    compliance = summary["post_solve_sharpe_compliance"]
+    feasibility.append(("post_solve_sharpe_classification", compliance,
+                        f"reports {expected_status}", compliance == expected_status))
     return pd.DataFrame(
         [(name, observed, rule, observed <= DOLLAR_TOL if passed is None else passed)
          for name, observed, rule, passed in feasibility],

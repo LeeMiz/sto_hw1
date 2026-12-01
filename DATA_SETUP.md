@@ -4,7 +4,7 @@ GitHub contains the implementation, pinned direct Python dependencies, tests and
 
 ## Environment and repository access
 
-Accept the collaborator invitation, install Git and Python 3.12, then clone the private repository. The reference run used Python 3.12.14. All direct packages, including SciPy with its bundled HiGHS backend, are listed in `requirements.txt`. Pip installs their transitive dependencies. Windows setup:
+Install Git and Python 3.12, then clone the repository when you have access. The reference run used Python 3.12.14. All direct packages, including SciPy with its bundled HiGHS backend, are listed in `requirements.txt`. Pip installs their transitive dependencies. Windows setup:
 
 ```powershell
 git clone https://github.com/LeeMiz/sto_hw1.git
@@ -31,7 +31,7 @@ In archive rank order, the 20 ticker stems are `GS`, `CAT`, `MSFT`, `AXP`, `V`, 
 
 ## Authorized regeneration
 
-If you have authorized access to fetch the source inputs, run `main.py` from the cloned project. It creates the directories, checks the timestamp on the pinned Wayback replay, and retrieves the Yahoo Finance historical series and ChartExchange opening quotes where local input files are absent. The required snapshot, data sources, and scope are recorded in the source code and archive evidence. [Pinned archive](https://web.archive.org/web/20251227144355id_/https://www.slickcharts.com/dowjones) · [Yahoo Finance data providers](https://help.yahoo.com/kb/SLN2310.html) · [ChartExchange policies](https://chartexchange.com/policies/) · [Slickcharts terms](https://www.slickcharts.com/terms)
+If you have authorized access to fetch the source inputs, run `main.py` from the cloned project. It creates the directories, checks the timestamp on the pinned Wayback replay, and retrieves the Yahoo Finance historical series and ChartExchange opening quotes where local input files are absent. The required snapshot, data sources, and scope are recorded in the source code and archive evidence. [Pinned archive](https://web.archive.org/web/20251227144355id_/https://www.slickcharts.com/dowjones) Â· [Yahoo Finance data providers](https://help.yahoo.com/kb/SLN2310.html) Â· [ChartExchange policies](https://chartexchange.com/policies/) Â· [Slickcharts terms](https://www.slickcharts.com/terms)
 
 Provider access failures appear in `outputs/data_validation_report.md`. If one occurs, obtain that input through authorized provider access or an authorized copy of the original file, then rerun. Fresh adjusted prices can reflect later corrections or adjustments. Identical results are expected when the original inputs and reference package versions are used. Use the default run to reuse cached inputs.
 
@@ -56,3 +56,5 @@ Provider access failures appear in `outputs/data_validation_report.md`. If one o
 | `outputs/baseline/portfolio_all_stocks.csv`, `outputs/baseline/selected_portfolio.csv` | Recreated by the baseline run and contain provider purchase quotes. |
 | `outputs/baseline_before_coverage_refinement/` | Prior local comparison backup. It is unnecessary for running the current model. |
 | Assignment Word files and local tooling files | Obtain the assignment and team draft separately. Create the environment locally. Credentials, IDE settings and caches belong on each collaborator's machine. |
+
+The final supplementary portfolio can be audited with `python run_recommendation.py` after the Model 6 run. Published aggregate tables and report-equivalent figures can be replayed without vendor inputs using `python reproduce_report_figures.py`.

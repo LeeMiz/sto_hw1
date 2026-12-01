@@ -1,0 +1,8 @@
+experiment_id,parameter_label,minimum_profit_deviation_usd,maximum_profit_deviation_usd,observed_profit_range_usd,certified_scenarios,tested_scenarios
+3,Maximum absolute stock weight,-244830.05742528784,179747.98442140024,424578.0418466881,6,6
+4,Maximum number of stocks,-142268.4758829319,72330.68569743703,214599.16158036893,8,8
+2,Maximum loan amount,-56868.59310807334,75430.00818399561,132298.60129206895,6,6
+5,Annual loan interest rate,-47996.43969332741,19125.15303701628,67121.59273034369,7,7
+6,Minimum cash balance,-26337.228973153513,13678.177353365929,40015.40632651944,6,6
+7,Minimum absolute stock weight,-1352.1049731441308,338.8938836790621,1690.998856823193,6,6
+1,Maximum Sharpe ratio,0.0,0.0,0.0,4,7

@@ -1,12 +1,12 @@
 check,observed,criterion,passed
-solver_status,0.0,0 and success,True
+solver_status,0,0 and success,True
 optimality_gap,0.0,<= 1e-09,True
 budget,0.0,<= 1e-05 USD,True
 min_cash,100000.0,>= 100000 USD,True
-cardinality,4.0,4 to 8,True
+cardinality,4,4 to 8,True
 binary_flags,2.4253192047278088e-16,<= 1e-09,True
 weight_sum,1.1102230246251565e-16,<= 1e-09,True
-selection_matches_investment,0.0,0 mismatches,True
+selection_matches_investment,0,0 mismatches,True
 nonnegative_shares,0.0,>= 0 within numerical tolerance,True
 stock_lower_bounds,2.9103830456733704e-11,<= 1e-05 USD violation,True
 stock_upper_bounds,1.2126596023639044e-10,<= 1e-05 USD violation,True
@@ -15,5 +15,5 @@ independent_global_objective,5.820766091346741e-11,<= 1e-05 USD,True
 expected_return_recalculation,5.551115123125783e-17,<= 1e-09,True
 variance_recalculation,0.0,<= 1e-09,True
 volatility_recalculation,0.0,<= 1e-09,True
-assignment_risk_ratio_recalculation,0.9491459915082257,matches independent calculation,True
 sharpe_zero_risk_free_rate_recalculation,1.0535787001649404,matches independent calculation,True
+post_solve_sharpe_classification,violated,reports violated,True

@@ -1,2 +1,2 @@
-selected_stock_count,stock_investment,cash,cash_weight,expected_annual_profit,expected_annual_return,annual_variance,annual_standard_deviation,assignment_risk_ratio,sharpe_zero_risk_free_rate,assignment_risk_constraint
-4,900000.0,100000.0,0.1,344329.32027500053,0.34432932027500057,0.1068105241755198,0.3268187940977688,0.9491459915082257,1.0535787001649404,satisfied
+selected_stock_count,stock_investment,cash,cash_weight,expected_annual_profit,expected_annual_return,annual_variance,annual_standard_deviation,sharpe_zero_risk_free_rate,post_solve_sharpe_compliance,model1_feasible
+4,900000.0,100000.0,0.1,344329.32027500053,0.34432932027500057,0.1068105241755198,0.3268187940977688,1.0535787001649404,violated,True
