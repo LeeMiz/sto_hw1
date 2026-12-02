@@ -9,4 +9,4 @@
 - [x] Replayed the recommendation optimizer and disclosed a conflicting, higher feasible result.
 - [x] Ran the isolated checkout test suite with the original local inputs and checked installed dependencies.
 - [ ] Verify the archived report's recommendation optimality claim before final submission.
-- [ ] Confirm public visibility only after explicit approval and a review of the repository URL and audit.
+- [x] Verified that the repository is public and accessible without GitHub sign-in.
